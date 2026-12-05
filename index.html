@@ -1431,5 +1431,6 @@ window.addEventListener('appinstalled', () => toast('تم تثبيت التطب�
 document.addEventListener('visibilitychange', () => { if (!document.hidden && current) socket.emit('read', current); });
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('modal').classList.contains('hidden')) closeModal(); else if (story) closeStory(); else if (!$('drawer').classList.contains('hidden')) closeDrawer(); else if (current) closeChat(); } });
 </script>
+<script src="/users.js"></script>
 </body>
 </html>
