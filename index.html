@@ -843,7 +843,7 @@ $('sendBtn').onclick = () => {
   if (t) { send({ text: t }); $('txt').value = ''; $('txt').style.height = '42px'; updateSendBtn(); return; }
   recording ? stopRec(true) : startRec();
 };
-updateSendBtn();
+setTimeout(updateSendBtn);
 $('attBtn').onclick = () => $('imgInput').click();
 $('imgInput').onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
