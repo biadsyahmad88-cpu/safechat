@@ -35,7 +35,7 @@ function save() {
 }
 const hash = (s) => crypto.createHash('sha256').update('safechat:' + s).digest('hex');
 const id = () => crypto.randomBytes(8).toString('hex');
-const cleanPhone = (p) => String(p || '').replace(/[^\d+]/g, '').replace(/^\+?972/, '0').replace(/^00/, '+');
+const cleanPhone = (p) => String(p || '').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776).replace(/[^\d+]/g, '').replace(/^\+?972/, '0').replace(/^00/, '+');
 const uname = (p) => (db.users[p] ? db.users[p].name : p);
 
 // ================= المراقب الذكي =================
