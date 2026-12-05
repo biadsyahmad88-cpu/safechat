@@ -14,7 +14,7 @@ const STATUS_HOURS = 24;
 const app = express();
 // يعمل سواء كانت ملفات الواجهة داخل مجلد public أو بجانب server.js مباشرة
 const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname;
-const PUBLIC_FILES = ['index.html', 'manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png'];
+const PUBLIC_FILES = ['index.html', 'manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png', 'users.js'];
 app.get('/', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
 app.get('/:file', (req, res, next) => (PUBLIC_FILES.includes(req.params.file) ? res.sendFile(path.join(PUBLIC_DIR, req.params.file)) : next()));
 const server = http.createServer(app);
@@ -290,7 +290,7 @@ io.on('connection', (socket) => {
     const tk = id() + id(); db.tokens[tk] = phone; save();
     cb({ ...login(phone), token: tk });
   });
-  socket.on('logout', (token) => { delete db.tokens[token]; save(); });
+  socket.on('logout', (token) => { delete db.tokens[token]; save(); }); socket.on('users:all', (q, cb) => { if (!me || typeof cb !== 'function') return; q = String(q || '').trim(); cb(Object.keys(db.users).filter((p) => p !== me).map(pubUser).filter((u) => !q || u.name.includes(q) || u.phone.includes(q)).sort((a, b) => (b.online - a.online) || a.name.localeCompare(b.name, 'ar')).slice(0, 1000)); });
 
   socket.on('profile:update', async ({ name, about, avatar }, cb) => {
     if (!guard(cb)) return;
