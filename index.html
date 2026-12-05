@@ -612,7 +612,7 @@ function openChat(id) {
     if (current !== id) return;
     msgCache = msgs; drawAll(); socket.emit('read', id);
   });
-  if (!isMobile()) $('txt').focus();
+  if (!isMobile() && $('modal').classList.contains('hidden')) $('txt').focus();
 }
 function closeChat() {
   current = null; $('app').classList.remove('show-main');
@@ -843,7 +843,7 @@ $('sendBtn').onclick = () => {
   if (t) { send({ text: t }); $('txt').value = ''; $('txt').style.height = '42px'; updateSendBtn(); return; }
   recording ? stopRec(true) : startRec();
 };
-setTimeout(updateSendBtn);
+setTimeout(updateSendBtn); document.addEventListener('input', (e) => { const t = e.target; if (t && t.type === 'tel') { const v = t.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776); if (v !== t.value) t.value = v; } });
 $('attBtn').onclick = () => $('imgInput').click();
 $('imgInput').onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
