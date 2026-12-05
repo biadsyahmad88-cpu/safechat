@@ -12,7 +12,11 @@ const PRIVATE_UNLOCK_MIN = 5;
 const STATUS_HOURS = 24;
 
 const app = express();
-app.use(express.static(path.join(__dirname, 'public')));
+// يعمل سواء كانت ملفات الواجهة داخل مجلد public أو بجانب server.js مباشرة
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public') : __dirname;
+const PUBLIC_FILES = ['index.html', 'manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png'];
+app.get('/', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
+app.get('/:file', (req, res, next) => (PUBLIC_FILES.includes(req.params.file) ? res.sendFile(path.join(PUBLIC_DIR, req.params.file)) : next()));
 const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 15 * 1024 * 1024 });
 
